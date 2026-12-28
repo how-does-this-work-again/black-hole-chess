@@ -106,42 +106,42 @@ function isWhite(piece) {
 function legalMoves(startRow, startCol, board) {
     let piece = board[startRow][startCol];
     let legal = [];
-    if (piece === '♜') { // black rook
-        console.log("rook")
-        legal = rookLegal(false, startRow, startCol, board)
-    } else if (piece === '♞') { // black knight
-        console.log("knight")
-        legal = knightLegal(false, startRow, startCol, board)
-    } else if (piece === '♝') { // black bishop
-        console.log("bishop")
-        legal = bishopLegal(false, startRow, startCol, board)
-    } else if (piece === '♛') { // black queen
-        console.log("queen")
-        legal = rookLegal(false, startRow, startCol, board).concat(bishopLegal(true, startRow, startCol, board))
-    } else if (piece === '♚') { // black king
-        console.log("king")
-        legal = kingLegal(false, startRow, startCol, board)
-    } else if (piece === '♟') { // black pawn
-        console.log("pawn")
-        legal = pawnLegal(false, startRow, startCol, board)
-    } else if (piece === '♖') { // white rook
+    if (piece === '♜') { // white rook
         console.log("rook")
         legal = rookLegal(true, startRow, startCol, board)
-    } else if (piece === '♘') { // white knight
+    } else if (piece === '♞') { // white knight
         console.log("knight")
         legal = knightLegal(true, startRow, startCol, board)
-    } else if (piece === '♗') { // white bishop
+    } else if (piece === '♝') { // white bishop
         console.log("bishop")
         legal = bishopLegal(true, startRow, startCol, board)
-    } else if (piece === '♕') { // white queen
+    } else if (piece === '♛') { // white queen
         console.log("queen")
-        legal = rookLegal(true, startRow, startCol, board).concat(bishopLegal(false, startRow, startCol, board))
-    } else if (piece === '♔') { // white king
+        legal = rookLegal(true, startRow, startCol, board).concat(bishopLegal(true, startRow, startCol, board))
+    } else if (piece === '♚') { // white king
         console.log("king")
         legal = kingLegal(true, startRow, startCol, board)
-    } else if (piece === '♙') { // white pawn
+    } else if (piece === '♟') { // white pawn
         console.log("pawn")
         legal = pawnLegal(true, startRow, startCol, board)
+    } else if (piece === '♖') { // black rook
+        console.log("rook")
+        legal = rookLegal(false, startRow, startCol, board)
+    } else if (piece === '♘') { // black knight
+        console.log("knight")
+        legal = knightLegal(false, startRow, startCol, board)
+    } else if (piece === '♗') { // black bishop
+        console.log("bishop")
+        legal = bishopLegal(false, startRow, startCol, board)
+    } else if (piece === '♕') { // black queen
+        console.log("queen")
+        legal = rookLegal(false, startRow, startCol, board).concat(bishopLegal(false, startRow, startCol, board))
+    } else if (piece === '♔') { // black king
+        console.log("king")
+        legal = kingLegal(false, startRow, startCol, board)
+    } else if (piece === '♙') { // black pawn
+        console.log("pawn")
+        legal = pawnLegal(false, startRow, startCol, board)
     }
     return legal;
 }
@@ -153,7 +153,7 @@ drawBoard();
 
 // pawn
 // color: whether the pawn is white (true if white, false if black)
-function pawnLegal(color, startrow, startcol, board) {
+function pawnLegalWhite(startrow, startcol, board) {
     let legalPawn = [];
     // checks if pawn can move straight ahead
     if (isWhite(board[startrow - 1][startcol]) == null) { 
@@ -164,12 +164,33 @@ function pawnLegal(color, startrow, startcol, board) {
         legalPawn.push({row: startrow - 2, col: startcol})
     }
     // checks if pawn can capture diagonally to left
-    if (isWhite(board[startrow - 1][startcol - 1]) == (!color)) { 
+    if (isWhite(board[startrow - 1][startcol - 1]) == (false)) { 
         legalPawn.push({row: startrow - 1, col: startcol - 1})
     }
     // checks if pawn can capture diagonally to right
-    if (isWhite(board[startrow - 1][startcol + 1]) == (!color)) { 
+    if (isWhite(board[startrow - 1][startcol + 1]) == (false)) { 
         legalPawn.push({row: startrow - 1, col: startcol + 1})
+    }
+    return legalPawn;
+}
+
+function pawnLegalBlack(startrow, startcol, board) {
+    let legalPawn = [];
+    // checks if pawn can move straight ahead
+    if (isWhite(board[startrow + 1][startcol]) == null) { 
+        legalPawn.push({row: startrow + 1, col: startcol})
+    }
+    // checks if pawn can move 2 squares ahead
+    if (startrow == 1 && isWhite(board[startrow + 2][startcol]) == null) {
+        legalPawn.push({row: startrow + 2, col: startcol})
+    }
+    // checks if pawn can capture diagonally to left
+    if (isWhite(board[startrow + 1][startcol - 1]) == (true)) { 
+        legalPawn.push({row: startrow + 1, col: startcol - 1})
+    }
+    // checks if pawn can capture diagonally to right
+    if (isWhite(board[startrow + 1][startcol + 1]) == (true)) { 
+        legalPawn.push({row: startrow + 1, col: startcol + 1})
     }
     return legalPawn;
 }
