@@ -58,6 +58,7 @@ function onSquareClick(event) {
   const row = parseInt(event.currentTarget.dataset.row);
   const col = parseInt(event.currentTarget.dataset.col);
   const pieceClicked = boardState[row][col];
+  console.log("row: "+row+" col: "+col+" piece: "+pieceClicked);
   let legalmoves = []
 
   if (selectedSquare === null) {
@@ -71,8 +72,8 @@ function onSquareClick(event) {
     const fromRow = selectedSquare.row;
     const fromCol = selectedSquare.col;
 
-    legalmoves = legalMoves(fromRow, fromCol, boardState);
     console.log("legal moves for "+board[fromRow]+" index "+fromCol);
+    legalmoves = legalMoves(fromRow, fromCol, boardState);
     console.log(legalmoves);
 
     if (legalmoves.includes({row, col})) {
