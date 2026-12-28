@@ -1,7 +1,7 @@
 // TODO: make sure the board is flippable so that the players' pieces are at the bottom
 // probably a variable saying which side the player is on, and flipping the board w that
 // legal move function will need to be updated, its hard coded based on whether piece is black or white
-// OR we render the board as upside down on white player's screen only
+// OR we render the board as upside down on black player's screen only
 
 // initial board state
 // implement customizable board later?
@@ -72,12 +72,14 @@ function onSquareClick(event) {
     const fromCol = selectedSquare.col;
 
     legalmoves = legalMoves(fromRow, fromCol, boardState);
+    console.log("legal moves for "+board[fromRow][fromCol]);
     console.log(legalmoves);
 
     if (legalmoves.includes({row, col})) {
         // update board state
         boardState[row][col] = boardState[fromRow][fromCol];
         boardState[fromRow][fromCol] = ' ';
+        console.log("row: "+row+" col: "+col+" piece: "+board[row][col]);
     }
 
     // reset selection and re-render
