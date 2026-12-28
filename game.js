@@ -2,7 +2,7 @@
 // probably a variable saying which side the player is on, and flipping the board w that
 // legal move function will need to be updated, its hard coded based on whether piece is black or white
 // OR we render the board as upside down on black player's screen only
-
+ 
 // initial board state
 // implement customizable board later?
 const boardState = [
