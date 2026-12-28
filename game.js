@@ -72,7 +72,7 @@ function onSquareClick(event) {
     const fromCol = selectedSquare.col;
 
     legalmoves = legalMoves(fromRow, fromCol, boardState);
-    console.log("legal moves for "+board[fromRow][fromCol]);
+    console.log("legal moves for "+board[fromRow]+" index "+fromCol);
     console.log(legalmoves);
 
     if (legalmoves.includes({row, col})) {
