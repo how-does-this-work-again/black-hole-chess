@@ -123,7 +123,7 @@ function legalMoves(startRow, startCol, board) {
         legal = kingLegal(true, startRow, startCol, board)
     } else if (piece === '♟') { // white pawn
         console.log("pawn")
-        legal = pawnLegal(true, startRow, startCol, board)
+        legal = pawnLegalWhite(true, startRow, startCol, board)
     } else if (piece === '♖') { // black rook
         console.log("rook")
         legal = rookLegal(false, startRow, startCol, board)
@@ -141,7 +141,7 @@ function legalMoves(startRow, startCol, board) {
         legal = kingLegal(false, startRow, startCol, board)
     } else if (piece === '♙') { // black pawn
         console.log("pawn")
-        legal = pawnLegal(false, startRow, startCol, board)
+        legal = pawnLegalBlack(false, startRow, startCol, board)
     }
     return legal;
 }
